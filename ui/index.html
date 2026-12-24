@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>1516截图</title>
+  <link rel="stylesheet" href="app.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="snap.webp" width="38" alt="">1516截图</div>
+    <div id="new" hidden>
+      <button data-capture="region" class="primary" data-icon="region">区域截图</button>
+      <button data-capture="window" data-icon="window">窗口截图</button>
+    </div>
+    <div class="right">
+      <button class="quiet" id="open" data-icon="open">打开图片</button>
+      <span class="sep"></span><button class="icon" id="help" title="快捷键与操作说明" data-icon="help"></button>
+    </div>
+  </header>
+  <input type="file" accept="image/png,image/jpeg,image/webp" hidden id="file">
+  <main class="dot-paper" id="home">
+    <div class="intro">
+      <div class="hero"><i></i><i></i><i></i><i></i><img src="snap.webp" alt="" width="156"></div>
+      <h1>从一张截图开始</h1>
+      <p>截取一段原文或一张表格，标上重点，置顶对照。</p>
+      <div class="actions">
+        <button class="primary" data-capture="region" data-icon="region">区域截图<kbd data-mode="region"></kbd></button>
+        <button data-capture="window" data-icon="window">窗口截图<kbd data-mode="window"></kbd></button>
+      </div>
+      <div class="hint">也可以拖入图片，或<button id="demo" class="link">试用示例</button></div>
+    </div>
+    <div class="privacy" data-icon="lock">截图仅在本机处理，退出前请保存需要的图片</div>
+  </main>
+  <main id="workspace" hidden>
+    <aside>
+      <div class="section-title">本次截图 <span id="count"></span></div>
+      <label class="search" data-icon="search"><input type="search" id="search" placeholder="搜索截图名称" maxlength="60"></label>
+      <div id="list" aria-label="本次截图列表"></div>
+      <small data-icon="lock">退出时清空列表</small>
+    </aside>
+    <article>
+      <div id="meta">
+        <input id="name" aria-label="截图名称" title="点击重命名" maxlength="60" spellcheck="false">
+        <button class="icon" id="rename" title="重命名" data-icon="pencil"></button>
+        <div class="right">
+          <button class="icon" id="remove" data-icon="trash" title="从列表移除"></button><span class="sep"></span>
+          <button data-output="copy" data-icon="copy">复制</button>
+          <button data-output="save" data-icon="save">保存</button>
+          <button class="primary" data-output="pin" data-icon="pin">置顶</button>
+        </div>
+      </div>
+      <div id="tools" role="toolbar" aria-label="标注工具">
+        <button data-tool="arrow" data-icon="arrow" title="画箭头 (A)" aria-pressed="true">箭头</button>
+        <button data-tool="text" data-icon="text" title="添加文字 (T)">文字</button>
+        <button data-tool="mask" data-icon="mask" title="实色打码 (M)">打码</button>
+        <span class="sep"></span>
+        <div id="style"></div>
+        <span id="maskNote" hidden>拖动覆盖敏感信息</span>
+        <div class="right">
+          <button class="icon" id="undo" data-icon="undo" title="撤销"></button>
+          <button class="icon" id="redo" data-icon="redo" title="重做"></button>
+        </div>
+      </div>
+      <div class="dot-paper" id="stage"><div id="paper"></div></div>
+      <footer>
+        <span id="dimensions"></span><span class="sep"></span><span id="tip"></span>
+        <div class="right">
+          <button class="icon" id="smaller" data-icon="minus" title="缩小"></button>
+          <button class="quiet" id="zoom" title="以原始像素显示"></button>
+          <button class="icon" id="larger" data-icon="plus" title="放大"></button>
+          <span class="sep"></span><button class="icon" id="fit" title="适应窗口" data-icon="fit"></button>
+        </div>
+      </footer>
+    </article>
+  </main>
+  <dialog id="write">
+    <h2>添加文字</h2>
+    <textarea maxlength="400" rows="3" placeholder="输入标注，Shift + 回车换行" aria-label="标注内容"></textarea>
+    <div class="row"><button data-dismiss>取消</button><button id="commit" class="primary">添加</button></div>
+  </dialog>
+  <dialog id="confirm">
+    <h2></h2><p></p>
+    <div class="row"><button data-dismiss>取消</button><button class="primary" id="proceed">确定</button></div>
+  </dialog>
+  <dialog id="guide">
+    <h2>快捷键与操作说明</h2>
+    <dl>
+      <div><dt>区域截图</dt><dd><kbd data-mode="region"></kbd></dd></div>
+      <div><dt>窗口截图</dt><dd><kbd data-mode="window"></kbd></dd></div>
+      <div><dt>取消截图或标注</dt><dd>Esc</dd></div>
+      <div><dt>箭头 / 文字 / 打码</dt><dd>A / T / M</dd></div>
+      <div><dt>撤销 / 重做</dt><dd data-keys="Z / Shift Z"></dd></div>
+      <div><dt>复制 / 保存 / 置顶</dt><dd data-keys="C / S / P"></dd></div>
+    </dl>
+    <p>截图快捷键在应用运行时全局生效。置顶会生成独立贴图，可拖动或调整大小，按 Esc 关闭。后续修改需要重新置顶。</p>
+    <p id="platform"></p>
+    <div class="row"><button data-dismiss class="primary">知道了</button></div>
+  </dialog>
+  <div id="drop" hidden>松开以导入图片</div>
+  <div id="notice" role="status" hidden></div>
+</body>
+</html>

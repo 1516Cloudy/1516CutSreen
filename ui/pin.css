@@ -1,0 +1,7 @@
+body { margin:0; background:#f6f5f1; cursor:grab; display:grid; place-items:center; height:100vh; overflow:hidden; user-select:none; -webkit-user-select:none }
+body:active { cursor:grabbing }
+img { width:100vw; height:100vh; object-fit:contain; pointer-events:none }
+button { position:fixed; top:6px; right:6px; width:24px; height:24px; padding:0; border:1px solid #fff9; color:white; border-radius:50%; background:#1f1d1bcd; font:19px/20px system-ui; opacity:0; cursor:pointer; transition:opacity .12s }
+body:hover button, button:focus-visible { opacity:1 }
+button:hover { background:#e84b20 }
+span { position:fixed; font:13px system-ui; color:#726a61 }

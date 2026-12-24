@@ -4,6 +4,13 @@
 
 ![在展览物料清单中遮盖邮箱、添加核对说明并用箭头指出合计](docs/editor.png)
 
+## 下载安装
+
+从 [GitHub 最新正式版](https://github.com/1516Cloudy/1516CutSreen/releases/latest) 选择安装包。发布说明中提供签名状态和 SHA-256 校验值。
+
+- macOS 13 及以上版本下载 `macOS-universal.dmg` 结尾的文件，支持 Apple 芯片和 Intel。打开磁盘映像，把「1516截图」拖入「应用程序」。
+- Windows 10 或 11 的 x64 设备下载 `Windows-x64-setup.exe` 结尾的文件，运行安装程序。缺少 WebView2 运行时的设备需要联网安装该组件。
+
 ## 开始使用
 
 1. 点击「区域截图」拖出矩形，或用「窗口截图」点击目标窗口。按 Esc 取消。也可以拖入 PNG、JPEG、WebP 文件，或点击「试用示例」直接练习。

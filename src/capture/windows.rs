@@ -364,3 +364,7 @@ unsafe extern "system" fn window_proc(hwnd: HWND, msg: u32, key: WPARAM, data: L
     }
     0
 }
+
+#[cfg(test)]
+#[path = "windows_desktop_test.rs"]
+mod desktop_test;

@@ -127,7 +127,8 @@ async function openBlob(blob, name, unsaved) {
 
 function capture(mode) {
   return task(async () => {
-    const bytes = await invoke('take_screenshot', { mode });
+    // Tauri's postMessage fallback returns a number array instead of an ArrayBuffer.
+    const bytes = new Uint8Array(await invoke('take_screenshot', { mode }));
     if (!bytes.byteLength) return;
     const stamp = new Date().toTimeString().slice(0,8).replaceAll(':','');
     await openBlob(new Blob([bytes], { type: 'image/png' }), `${mode === 'region' ? '区域' : '窗口'}截图 ${stamp}`, true);
@@ -261,7 +262,7 @@ for (const btn of all('[data-tool]')) btn.onclick = () => { tool = btn.dataset.t
 $('#undo').onclick = () => current.editor.undo();
 $('#redo').onclick = () => current.editor.redo();
 $('#help').onclick = () => $('#guide').showModal();
-$('#platform').textContent = mac ? '首次截图需允许屏幕录制。授权后请重新打开应用。' : 'Windows 按屏幕可见内容截图，请先把要截的窗口放在最前面。';
+$('#platform').textContent = mac ? '首次截图需允许屏幕录制。授权后请重启应用。选区时请松开 Control，避免系统将原图直接复制到剪贴板。' : 'Windows 按屏幕可见内容截图，请先把要截的窗口放在最前面。';
 for (const el of all('[data-keys]')) el.textContent = el.dataset.keys.split(' / ').map(k => mod + k).join(' / ');
 for (const el of all('[data-mode]')) el.textContent = keys[el.dataset.mode];
 window.addEventListener('keydown', e => {

@@ -27,11 +27,13 @@ function installBridge(pin) {
           const ctx = canvas.getContext('2d');
           ctx.fillStyle = '#f6a219';
           ctx.fillRect(0, 0, canvas.width, canvas.height);
-          return bytes(canvas.toDataURL());
+          const raw = bytes(canvas.toDataURL());
+          // Exercise both native IPC response formats.
+          return args.mode === 'window' ? Array.from(new Uint8Array(raw)) : raw;
         }
         case 'set_unsaved': state.unsaved = args.value; return;
         case 'output': state.outputs.push(args); return args.action !== 'save' || !state.cancelSave;
-        case 'pin_image': return bytes(pin);
+        case 'pin_image': return Array.from(new Uint8Array(bytes(pin)));
         case 'quit': state.quit = true; return;
         default: throw Error(`Unexpected Tauri command: ${command}`);
       }

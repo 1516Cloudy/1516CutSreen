@@ -24,6 +24,9 @@ jobs:
         run: node --test tests/editor.test.mjs
       - name: Test Windows build
         run: cargo test --locked
+      - name: Test native region and window selection
+        timeout-minutes: 2
+        run: cargo test --locked desktop_picker -- --ignored --nocapture
       - name: Build desktop app
         run: cargo build --locked
       - name: Verify native window opens

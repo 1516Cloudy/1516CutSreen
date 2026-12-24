@@ -4,7 +4,7 @@ window.addEventListener('keydown', e => { if (e.key === 'Escape') win.close(); }
 window.addEventListener('contextmenu', e => e.preventDefault());
 const image = document.querySelector('img');
 try {
-  const png = await window.__TAURI__.core.invoke('pin_image');
+  const png = new Uint8Array(await window.__TAURI__.core.invoke('pin_image'));
   image.src = URL.createObjectURL(new Blob([png], { type: 'image/png' }));
   await image.decode();
   URL.revokeObjectURL(image.src);
